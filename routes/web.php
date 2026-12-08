@@ -7,5 +7,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('landing', ['total' => Menteri::count()]);
 })->name('landing');
+Route::get('/health', function () {
+ return response('OK', 200);
+});
+
 
 Route::resource('menteri', MenteriController::class)->except('show');
